@@ -104,6 +104,13 @@ pdfjs-spread-even-button =
     .title = Join page spreads starting with even-numbered pages
 pdfjs-spread-even-button-label = Even Spreads
 
+pdfjs-page-gap-normal-button =
+    .title = Normal gap
+pdfjs-page-gap-normal-button-label = Normal gap
+pdfjs-page-gap-none-button =
+    .title = No gap
+pdfjs-page-gap-none-button-label = No gap
+
 ## Document properties dialog
 
 pdfjs-document-properties-button =

@@ -2344,6 +2344,18 @@ const PDFViewerApplication = {
       opts
     );
     eventBus.on(
+      "switchpagegap",
+      evt => {
+        const { pdfViewer } = this;
+        pdfViewer.viewer.classList.toggle("noPageGap", evt.mode === 1);
+        this.eventBus.dispatch("pagegapchanged", { source: this, mode: evt.mode });
+        if (this.isInitialViewSet && !pdfViewer.isInPresentationMode) {
+          this.store?.set("pageGapMode", evt.mode).catch(() => {});
+        }
+      },
+      opts
+    );
+    eventBus.on(
       "spreadmodechanged",
       onViewerModesChanged.bind(this, "spreadMode"),
       opts
@@ -2699,6 +2711,11 @@ if (typeof PDFJSDev === "undefined" || PDFJSDev.test("GENERIC")) {
     }
     const fileOrigin = URL.parse(file, window.location)?.origin;
     if (fileOrigin === viewerOrigin) {
+      return;
+    }
+    const fileProtocol = URL.parse(file, window.location)?.protocol;
+    if (fileProtocol === "http:" || fileProtocol === "https:") {
+      // Allow http(s) cross-origin files; the remote server must send CORS headers.
       return;
     }
     const ex = new Error("file origin does not match viewer's");

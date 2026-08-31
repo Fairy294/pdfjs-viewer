@@ -209,6 +209,12 @@
 }
 /*#endif*/
 
+.pdfViewer.noPageGap {
+  --page-margin: 0 auto;
+  --page-border: none;
+  --spreadHorizontalWrapped-margin-LR: 0;
+}
+
 /*#if COMPONENTS*/
 .pdfViewer.singlePageView {
   display: inline-block;

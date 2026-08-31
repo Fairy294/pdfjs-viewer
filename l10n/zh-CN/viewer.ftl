@@ -97,6 +97,13 @@ pdfjs-spread-even-button =
     .title = 加入衔接页使偶数页作为起始页
 pdfjs-spread-even-button-label = 书籍视图
 
+pdfjs-page-gap-normal-button =
+    .title = 正常间距
+pdfjs-page-gap-normal-button-label = 正常间距
+pdfjs-page-gap-none-button =
+    .title = 取消间距
+pdfjs-page-gap-none-button-label = 取消间距
+
 ## Document properties dialog
 
 pdfjs-document-properties-button =

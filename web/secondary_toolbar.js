@@ -141,6 +141,18 @@ class SecondaryToolbar {
         close: true,
       },
       {
+        element: options.pageGapNormalButton,
+        eventName: "switchpagegap",
+        eventDetails: { mode: 0 },
+        close: true,
+      },
+      {
+        element: options.pageGapNoneButton,
+        eventName: "switchpagegap",
+        eventDetails: { mode: 1 },
+        close: true,
+      },
+      {
         element: options.imageAltTextSettingsButton,
         eventName: "imagealttextsettings",
         close: true,
@@ -195,6 +207,7 @@ class SecondaryToolbar {
     this.eventBus.dispatch("switchcursortool", { source: this, reset: true });
     this.#scrollModeChanged({ mode: ScrollMode.VERTICAL });
     this.#spreadModeChanged({ mode: SpreadMode.NONE });
+    this.#pageGapChanged({ mode: 0 });
   }
 
   #updateUIState() {
@@ -251,6 +264,7 @@ class SecondaryToolbar {
       this.#spreadModeChanged.bind(this),
       internalOpt
     );
+    eventBus.on("pagegapchanged", this.#pageGapChanged.bind(this), internalOpt);
   }
 
   #cursorToolChanged({ tool, disabled }) {
@@ -302,6 +316,12 @@ class SecondaryToolbar {
     toggleCheckedBtn(spreadNoneButton, mode === SpreadMode.NONE);
     toggleCheckedBtn(spreadOddButton, mode === SpreadMode.ODD);
     toggleCheckedBtn(spreadEvenButton, mode === SpreadMode.EVEN);
+  }
+
+  #pageGapChanged({ mode }) {
+    const { pageGapNormalButton, pageGapNoneButton } = this.#opts;
+    toggleCheckedBtn(pageGapNormalButton, mode === 0);
+    toggleCheckedBtn(pageGapNoneButton, mode === 1);
   }
 
   open() {

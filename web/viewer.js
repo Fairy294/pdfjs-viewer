@@ -115,6 +115,8 @@ function getViewerConfiguration() {
       spreadNoneButton: document.getElementById("spreadNone"),
       spreadOddButton: document.getElementById("spreadOdd"),
       spreadEvenButton: document.getElementById("spreadEven"),
+      pageGapNormalButton: document.getElementById("pageGapNormal"),
+      pageGapNoneButton: document.getElementById("pageGapNone"),
       imageAltTextSettingsButton: document.getElementById(
         "imageAltTextSettings"
       ),
